@@ -1,19 +1,16 @@
 <template>
   <article
     class="project-card animate__animated"
-    :class="{ 'project-card--compact': !props.image }"
+    :class="{ 'project-card--compact': !hasMedia }"
     v-intersect="{ enterClass: 'animate__fadeInUp', threshold: 0.2 }"
   >
     <TerminalWindow :title="`~/projects/${folder}`" class="project-card__window">
-      <div v-if="props.image" class="project-card__media">
-        <img
-          :src="`/img/${props.image}`"
-          :alt="$t('projects.screenshotAlt', { title: props.title })"
-          loading="lazy"
-          decoding="async"
-          class="project-card__image"
-        />
-      </div>
+      <ProjectsProjectMedia
+        v-if="hasMedia"
+        :title="props.title"
+        :image="props.image"
+        :video="props.video"
+      />
 
       <div class="project-card__info">
         <div class="project-card__head">
@@ -25,7 +22,7 @@
               class="project-card__link"
             >
               {{ props.title }}
-              <span v-if="!props.image" class="sr-only"
+              <span v-if="!hasMedia" class="sr-only"
                 >: {{ $t("projects.viewCode") }}</span
               >
               <span class="sr-only">({{ $t("contact.newTab") }})</span>
@@ -42,13 +39,13 @@
 
         <div class="project-card__actions">
           <span class="project-card__cta" aria-hidden="true">
-            {{ props.image ? $t("projects.viewProject") : $t("projects.viewCode") }}
+            {{ hasMedia ? $t("projects.viewProject") : $t("projects.viewCode") }}
             <span class="project-card__arrow">
               <AppIcon name="arrow-up-right" :size="16" />
             </span>
           </span>
           <a
-            v-if="props.image && props.repo"
+            v-if="hasMedia && props.repo"
             :href="props.repo"
             target="_blank"
             rel="noopener noreferrer"
@@ -79,6 +76,8 @@ const props = defineProps<Props>();
 // Reactive Variables
 
 // Computed Properties
+const hasMedia = computed(() => Boolean(props.image || props.video));
+
 // The window title mirrors the deployed path (/angel-front-themes), or the host
 // for a site served at the root, like this one
 const folder = computed(() => {
@@ -92,10 +91,10 @@ const folder = computed(() => {
   }
 });
 
-// Without a screenshot there is no demo to show (it is this very page), so the
+// Without preview media there is no demo to show (it is this very page), so the
 // card's one link is its code
 const primaryHref = computed(() =>
-  props.image ? props.link : (props.repo ?? props.link),
+  hasMedia.value ? props.link : (props.repo ?? props.link),
 );
 
 // Watchers
@@ -124,20 +123,6 @@ const primaryHref = computed(() =>
   &:hover &__window,
   &:focus-within &__window
     border-color: rgba($accent, 0.5)
-
-  &__media
-    aspect-ratio: 16 / 9
-    background: $surface-2
-    border-radius: 8px
-    overflow: hidden
-    border: 1px solid $border
-
-  &__image
-    width: 100%
-    height: 100%
-    object-fit: cover
-    object-position: top left
-    display: block
 
   &__info
     display: grid

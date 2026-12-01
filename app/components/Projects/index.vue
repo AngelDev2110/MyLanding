@@ -44,6 +44,7 @@ const PROJECTS = computed<ProjectCardProps[]>(() =>
     link: PROJECT_LINKS[index]?.link ?? "#",
     repo: PROJECT_LINKS[index]?.repo ?? null,
     image: PROJECT_LINKS[index]?.image ?? null,
+    video: PROJECT_LINKS[index]?.video ?? null,
   })),
 );
 

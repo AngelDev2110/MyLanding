@@ -122,7 +122,9 @@
         ]
       }
     ],
-    "screenshotAlt": "Screenshot of {title}"
+    "screenshotAlt": "Screenshot of {title}",
+    "playDemo": "Play",
+    "pauseDemo": "Pause"
   },
   "contact": {
     "heading": "Need a developer? Let's talk.",
