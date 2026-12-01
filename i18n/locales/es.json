@@ -122,7 +122,9 @@
         ]
       }
     ],
-    "screenshotAlt": "Captura de {title}"
+    "screenshotAlt": "Captura de {title}",
+    "playDemo": "Reproducir",
+    "pauseDemo": "Pausar"
   },
   "contact": {
     "heading": "¿Buscas un dev? Hablemos.",

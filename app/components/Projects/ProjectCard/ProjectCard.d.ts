@@ -1,3 +1,5 @@
+import type { ProjectVideo } from "../ProjectMedia/ProjectMedia.d.ts";
+
 export interface Props {
   title: string;
   description: string;
@@ -5,4 +7,5 @@ export interface Props {
   link: string;
   repo: string | null;
   image: string | null;
+  video: ProjectVideo | null;
 }
