@@ -4,7 +4,9 @@ export type IconName =
   | "arrow-down"
   | "copy"
   | "mail"
-  | "check";
+  | "check"
+  | "play"
+  | "pause";
 
 export interface Props {
   name: IconName;
