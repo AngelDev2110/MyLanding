@@ -45,10 +45,10 @@ The site itself is the proof. Four differentiators, all confirmed as equally imp
 
 ## Evidence on Hand
 
-- Real work history: Frontend Developer (2023–present), Junior Frontend Developer (2023), self-taught (2020–2022). Employer names are not published.
+- Real work, community, and education history from CV: Frontend Developer at HMH Sistemas (Feb 2024–Present, with verified impact metrics), Microsoft Learn Student Ambassador (Aug 2023–Jul 2025), B.Eng. in Software Engineering at Universidad de Colima (2022–Jun 2026), self-taught (2020–2022).
 - Two live projects with screenshots: `public/img/angel-front-themes.jpg`, `public/img/noob-draw.jpg`.
 - Tech icons for the stack in `public/img/*.svg`.
-- Absent, and must not be fabricated: testimonials, employer logos or names, metrics/impact numbers, certifications, a CV download.
+- Absent, and must not be fabricated: testimonials, employer logos, unverified metrics, certifications, a CV download.
 
 ## Product Principles
 

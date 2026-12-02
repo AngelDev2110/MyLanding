@@ -43,9 +43,11 @@
     "sub": "Las herramientas a las que realmente recurro para construir cosas que funcionan, escalan y no se ven como una plantilla.",
     "categories": {
       "frameworks": "frameworks",
-      "styling": "estilos",
       "languages": "lenguajes",
-      "backend": "backend",
+      "styling": "estilos",
+      "ecosystem": "estado y datos",
+      "backend": "backend y bd",
+      "tooling": "build y testing",
       "workflow": "flujo de trabajo"
     },
     "scroll": "Desplázate para explorar"
@@ -56,25 +58,47 @@
     "entries": [
       {
         "role": "Desarrollador Frontend",
-        "period": "2023 – Presente",
+        "organization": "HMH Sistemas",
+        "period": "Feb 2024 – Presente",
         "type": "Tiempo completo",
+        "summary": "Pasé de ser uno de dos desarrolladores frontend a único frontend en un equipo multidisciplinario de 10 personas, a cargo de la arquitectura, calidad de código y despliegues a producción.",
         "highlights": [
-          "Armé librerías de componentes que ayudaron al equipo a entregar más rápido",
-          "Integré APIs REST y manejé estado en flujos de varios pasos genuinamente complicados",
-          "Convertí mockups de diseño en interfaces pixel-perfect en aplicaciones grandes con Vue.js y Nuxt.js"
+          "Lideré el frontend de una plataforma de rastreo GPS en tiempo real para más de 200 operadores en campo y más de 300 viajes registrados, con geolocalización en vivo y mapas interactivos",
+          "Diseñé y documenté una librería reutilizable de más de 25 componentes en Vue 3 distribuida como Git submodule, reduciendo ~3 semanas el arranque de cada proyecto nuevo",
+          "Reduje 15% el tiempo de carga inicial en páginas de alto tráfico mediante code-splitting, lazy loading, optimización de bundle y assets",
+          "Construí y mantuve sitios marketing y aplicaciones empresariales en React, Vue, Next.js y Nuxt.js, integrando APIs REST, estado centralizado, autenticación, rutas protegidas y RBAC"
         ],
-        "tags": ["Vue.js", "Nuxt.js", "TypeScript", "Sass", "REST APIs", "Git"]
+        "tags": [
+          "Vue 3",
+          "Nuxt.js",
+          "React",
+          "Next.js",
+          "TypeScript",
+          "Tailwind CSS",
+          "REST APIs",
+          "RBAC",
+          "Scrum"
+        ]
       },
       {
-        "role": "Desarrollador Frontend Junior",
-        "period": "2023",
-        "type": "Nivel de entrada",
+        "role": "Microsoft Learn Student Ambassador",
+        "organization": "Microsoft",
+        "period": "Ago 2023 – Jul 2025",
+        "type": "Comunidad y liderazgo",
         "highlights": [
-          "Construí layouts responsivos y componentes reutilizables en React y JavaScript",
-          "Entregué funcionalidades de UI directo desde las especificaciones de diseño",
-          "Aprendí los flujos de equipo (Git, calidad de código, Scrum) trabajando junto a devs senior"
+          "Organicé y lideré eventos técnicos de Microsoft para impulsar y hacer crecer la comunidad estudiantil de desarrollo"
         ],
-        "tags": ["React", "JavaScript", "CSS", "GitHub", "Scrum"]
+        "tags": ["Comunidad", "Eventos técnicos", "Liderazgo"]
+      },
+      {
+        "role": "Ingeniería de Software",
+        "organization": "Universidad de Colima",
+        "period": "2022 – Jun 2026",
+        "type": "En curso",
+        "highlights": [
+          "Colaboración en proyectos de software en equipo aplicando metodologías ágiles y flujos de trabajo con Git"
+        ],
+        "tags": ["Ingeniería de Software", "Agile", "Git"]
       },
       {
         "role": "Desarrollador Autodidacta",
