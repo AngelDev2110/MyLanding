@@ -45,8 +45,10 @@ const { tm, rt } = useI18n();
 const EXPERIENCE = computed<ExperienceEntry[]>(() =>
   (tm("experience.entries") as any[]).map((entry) => ({
     role: rt(entry.role),
+    organization: entry.organization ? rt(entry.organization) : undefined,
     period: rt(entry.period),
     type: rt(entry.type),
+    summary: entry.summary ? rt(entry.summary) : undefined,
     highlights: (entry.highlights as any[]).map((h) => rt(h)),
     tags: (entry.tags as any[]).map((tag) => rt(tag)),
   })),

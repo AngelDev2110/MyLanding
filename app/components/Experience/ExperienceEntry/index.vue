@@ -6,17 +6,25 @@
       <p class="exp-entry__meta">
         <span class="exp-entry__period">
           <template v-for="(part, index) in periodParts" :key="index">
-            <template v-if="index > 0">{{
-              YEAR.test(part) ? "–" : " – "
-            }}</template>
-            <time v-if="YEAR.test(part)" :datetime="part">{{ part }}</time>
-            <template v-else>{{ part }}</template>
+            <template v-if="index > 0">{{ rangeSeparator }}</template>
+            <time v-if="part.datetime" :datetime="part.datetime">{{
+              part.text
+            }}</time>
+            <template v-else>{{ part.text }}</template>
           </template>
         </span>
+        <template v-if="props.entry.organization">
+          <span class="exp-entry__sep" aria-hidden="true">·</span>
+          <span class="exp-entry__org">{{ props.entry.organization }}</span>
+        </template>
         <span class="exp-entry__sep" aria-hidden="true">·</span>
         <span>{{ props.entry.type }}</span>
       </p>
       <h3 class="exp-entry__role">{{ props.entry.role }}</h3>
+
+      <p v-if="props.entry.summary" class="exp-entry__summary">
+        {{ props.entry.summary }}
+      </p>
 
       <ul class="exp-entry__highlights">
         <li
@@ -50,12 +58,40 @@ const props = defineProps<Props>();
 
 // Reactive Variables
 const YEAR = /^\d{4}$/;
+const MONTH_YEAR = /^([A-Za-z]{3})\s+(\d{4})$/;
+const MONTHS: Record<string, string> = {
+  Jan: "01",
+  Ene: "01",
+  Feb: "02",
+  Mar: "03",
+  Apr: "04",
+  Abr: "04",
+  May: "05",
+  Jun: "06",
+  Jul: "07",
+  Aug: "08",
+  Ago: "08",
+  Sep: "09",
+  Oct: "10",
+  Nov: "11",
+  Dec: "12",
+  Dic: "12",
+};
 
 // Computed Properties
-// "2023 – Present" → ["2023", "Present"]: years become <time>, the rest stays
-// translated text. Ranges use an en dash, closed up between two years
+// "Feb 2024 – Present" → ISO datetime on years and month+year pairs; non-date words stay plain text
 const periodParts = computed(() =>
-  props.entry.period.split("–").map((part) => part.trim()),
+  props.entry.period
+    .split("–")
+    .map((part) => part.trim())
+    .map((text) => ({ text, datetime: toDatetime(text) })),
+);
+
+const rangeSeparator = computed(() =>
+  periodParts.value.length === 2 &&
+  periodParts.value.every((part) => YEAR.test(part.text))
+    ? "–"
+    : " – ",
 );
 
 // Watchers
@@ -63,6 +99,13 @@ const periodParts = computed(() =>
 // Lifecycle Hooks
 
 // Methods
+function toDatetime(part: string): string | null {
+  if (YEAR.test(part)) return part;
+  const match = MONTH_YEAR.exec(part);
+  if (!match) return null;
+  const month = MONTHS[match[1]];
+  return month ? `${match[2]}-${month}` : null;
+}
 </script>
 
 <style lang="sass" scoped>
@@ -117,6 +160,10 @@ const periodParts = computed(() =>
   &__period
     color: $accent
 
+  &__org
+    color: $white
+    font-weight: 600
+
   &__sep
     display: none
     color: $gray-600
@@ -124,12 +171,19 @@ const periodParts = computed(() =>
       display: inline
 
   &__role
-    margin: 2px 0 14px
+    margin: 2px 0 12px
     font-family: $font-display
     font-size: clamp(1.3rem, 2.6vw, 1.7rem)
     font-weight: 700
     line-height: 1.2
     letter-spacing: -0.01em
+    color: $white
+
+  &__summary
+    margin: 0 0 14px
+    max-width: 68ch
+    font-size: 0.95rem
+    line-height: 1.6
     color: $white
 
   &__highlights
