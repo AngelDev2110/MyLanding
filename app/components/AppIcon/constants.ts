@@ -15,4 +15,5 @@ export const ICON_PATHS: Record<IconName, string[]> = {
   check: ["M5 12.5l4.5 4.5L19 7"],
   play: ["M8 5.5v13l11-6.5-11-6.5z"],
   pause: ["M9 5.5v13", "M15 5.5v13"],
+  close: ["M18 6L6 18", "M6 6l12 12"],
 };

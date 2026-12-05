@@ -6,7 +6,8 @@ export type IconName =
   | "mail"
   | "check"
   | "play"
-  | "pause";
+  | "pause"
+  | "close";
 
 export interface Props {
   name: IconName;
