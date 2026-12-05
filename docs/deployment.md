@@ -18,7 +18,7 @@ Los proyectos destino deben estar compilados con ese mismo base path. Las tarjet
 
 ## SEO / meta
 
-- Textos localizados (`title`, `description`, `og:title/description/image:alt/locale`, `twitter:title/description`) en `app.vue` con `useSeoMeta()`, desde las keys `seo.*` de i18n. No hay `pages/`, así que no existen rutas `/es`: el idioma lo decide la cookie `i18n_redirected` (SSR incluido). Los crawlers sin cookie ven inglés.
+- Textos localizados (`title`, `description`, `og:title/description/image:alt/locale`, `twitter:title/description`) en `app.vue` con `useSeoMeta()`, desde las keys `seo.*` de i18n. No hay `pages/`, así que no existen rutas `/es`: el idioma lo decide la cookie `i18n_redirected` (SSR incluido). Los crawlers sin cookie ven inglés. Para evitar Soft 404 (que Nuxt responda `200` con HTML en rutas inexistentes como `/.well-known/ai-catalog.json`), `app.vue` lanza `createError({ statusCode: 404 })` en SSR cuando `useRequestURL().pathname !== "/"`.
 - Meta estáticas en `app.head` de `nuxt.config.ts`: `author`, `og:type`, `og:site_name`, Twitter card `summary_large_image`, `theme-color`.
 - La URL del sitio vive una sola vez en `nuxt.config.ts` (`SITE_URL`) y se expone como `runtimeConfig.public.siteUrl`; también es el `i18n.baseUrl`.
 
@@ -30,4 +30,5 @@ Los proyectos destino deben estar compilados con ese mismo base path. Las tarjet
 - Validar tras desplegar con el [Post Inspector de LinkedIn](https://www.linkedin.com/post-inspector/) (también refresca su caché).
 - `i18n.baseUrl` = `https://www.angeldlt.dev`.
 - `public/robots.txt` permite todo.
+- `public/llms.txt` ofrece un resumen en Markdown (formato `llmstxt.org`) para LLMs y agentes, servido con `Content-Type: text/markdown; charset=utf-8` vía `nitro.routeRules`. Actualizarlo si cambian proyectos, experiencia, stack o contacto.
 - Favicon: `public/favicon.svg` (fuente; `~A` en JetBrains Mono Bold convertida a trazos con opentype.js, porque un favicon no puede cargar fuentes web), `public/favicon.ico` (16/32/48 como PNG embebidos) y `public/apple-touch-icon.png` (180, fondo `$dark-navy` sólido). Es la marca `~A`: el home de la terminal (`~`, en ámbar como el prompt) + la inicial (`A`, en blanco como "angel" en el logo del navbar), dentro de una ventana navy con borde ámbar. Se descartó un `$` en cuadrado redondeado por parecerse al logo de Cash App. Declarados en `app.head.link` de `nuxt.config.ts`. Si se cambia el SVG, regenerar el `.ico` y el PNG a partir de él.

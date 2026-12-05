@@ -124,7 +124,7 @@ async function handleCopy() {
   border-color: $accent
   &:hover,
   &:focus-visible
-    background: rgba($accent, 0.85)
+    background: accent-alpha(0.85)
     border-color: $accent
 
 .contact
@@ -181,14 +181,14 @@ async function handleCopy() {
     font-weight: 500
     color: $accent
     background: $accent-dim
-    border: 1px solid rgba($accent, 0.3)
+    border: 1px solid accent-alpha(0.3)
     border-radius: 8px
     text-decoration: none
     cursor: pointer
     transition: background $transition-fast, border-color $transition-fast
     &:hover,
     &:focus-visible
-      background: rgba($accent, 0.2)
+      background: accent-alpha(0.2)
       border-color: $accent
 
   // One primary action: on phones mailto opens the mail app, so Send leads; on
@@ -235,7 +235,7 @@ async function handleCopy() {
     transition: background-color $transition-fast
     &:hover,
     &:focus-visible
-      background: rgba($accent, 0.08)
+      background: accent-alpha(0.08)
       .contact__link-cmd
         color: $accent
       .contact__link-arrow

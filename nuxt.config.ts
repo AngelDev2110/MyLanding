@@ -66,6 +66,9 @@ export default defineNuxtConfig({
 
   nitro: {
     routeRules: {
+      "/llms.txt": {
+        headers: { "content-type": "text/markdown; charset=utf-8" },
+      },
       "/angel-front-themes/**": {
         proxy: "https://angel-front-themes.vercel.app/angel-front-themes/**",
       },

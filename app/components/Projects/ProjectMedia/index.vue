@@ -305,7 +305,7 @@ function onVisibilityChange() {
     min-width: 44px
     padding: 0 14px
     border-radius: 6px
-    border: 1px solid rgba($accent, 0.4)
+    border: 1px solid accent-alpha(0.4)
     background: rgba($dark-navy, 0.88)
     color: $white
     font-family: $font-mono

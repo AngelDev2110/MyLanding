@@ -220,6 +220,7 @@
 // Composition API Helpers
 const { scrollY } = useInjectWindowScroll();
 const { t, locale } = useI18n();
+const { activeSeason, seasonYear } = useSeason();
 
 // Reactive Variables
 const heroRef = ref<HTMLElement | null>(null);
@@ -371,8 +372,16 @@ const photoStyle = computed(() => {
   };
 });
 
+const startCommand = computed(() => {
+  const season = activeSeason.value;
+  if (season?.hasTerminalCmd) {
+    return t(`seasons.${season.id}.terminalCmd`, { year: seasonYear.value });
+  }
+  return t("terminalCmd");
+});
+
 const typedSteps = computed(() => {
-  const commands = ["cat philosophy.md", t("terminalCmd")];
+  const commands = ["cat philosophy.md", startCommand.value];
   const units = [commands[0]!.length, QUOTE_PAUSE, commands[1]!.length];
   const total = units.reduce((sum, unit) => sum + unit, 0);
   let budget = scene.value ? Math.round(typingProgress.value * total) : total;
@@ -808,7 +817,7 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1)
     object-fit: cover
     object-position: top center
     border-radius: 14px
-    border: 1px solid rgba($accent, 0.22)
+    border: 1px solid accent-alpha(0.22)
     box-shadow: 0 24px 60px rgba($black, 0.5)
     opacity: var(--about-in, 0)
     translate: calc((1 - var(--about-in, 0)) * 48px) 0
@@ -825,7 +834,7 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1)
   width: 26px
   height: 26px
   border-radius: 50%
-  border: 1.5px solid rgba($accent, 0.5)
+  border: 1.5px solid accent-alpha(0.5)
   flex-shrink: 0
 
 .hero__terminal-avatar-img
@@ -868,7 +877,7 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1)
   font-size: 1rem
   margin-right: 8px
   opacity: 0.75
-  text-shadow: 0 0 8px rgba($accent, 0.45)
+  text-shadow: 0 0 8px accent-alpha(0.45)
 
 .hero__terminal-cursor
   display: inline-block

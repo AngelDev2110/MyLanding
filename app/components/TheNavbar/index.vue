@@ -4,7 +4,12 @@
       <a href="#hero" class="navbar__logo" @click.prevent="scrollTo('#hero')">
         angel<span aria-hidden="true"
           ><span class="navbar__logo-host">@dev:~</span
-          ><span class="navbar__logo-prompt">$</span></span
+          ><span class="navbar__logo-prompt">$</span
+          ><span
+            v-if="activeSeason?.id === 'programmer-day'"
+            class="navbar__season-tag"
+            >[0x100]</span
+          ></span
         ><span class="sr-only">, {{ $t("myName") }}</span>
       </a>
 
@@ -92,6 +97,11 @@
         </div>
       </div>
     </Transition>
+
+    <SeasonalGarland
+      v-if="activeSeason && !menuOpen"
+      :season="activeSeason.id"
+    />
   </nav>
 </template>
 
@@ -113,6 +123,7 @@ const localeOptions = computed(() =>
   ),
 );
 const { scrollY } = useInjectWindowScroll();
+const { activeSeason } = useSeason();
 
 // Reactive Variables
 const menuOpen = ref(false);
@@ -240,7 +251,14 @@ function mobileNavigate(key: string) {
     &-prompt
       margin-left: 0.5ch
       color: $accent
-      text-shadow: 0 0 8px rgba($accent, 0.45)
+      text-shadow: 0 0 8px accent-alpha(0.45)
+
+  &__season-tag
+    margin-left: 0.65ch
+    font-size: 0.72rem
+    font-weight: 500
+    color: accent-alpha(0.85)
+    text-shadow: 0 0 8px accent-alpha(0.4)
 
   &__links
     display: none

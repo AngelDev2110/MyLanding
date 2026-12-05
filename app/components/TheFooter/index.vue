@@ -1,7 +1,7 @@
 <template>
   <footer class="footer">
     <p class="footer__line">
-      <span>{{ $t("footer.built") }}</span>
+      <span>{{ builtText }}</span>
       <span class="footer__sep" aria-hidden="true">·</span>
       <span>
         {{ $t("footer.stats") }}
@@ -16,6 +16,16 @@
           <span class="sr-only">({{ $t("contact.newTab") }})</span>
         </a>
       </span>
+      <template v-if="detectedSeason">
+        <span class="footer__sep" aria-hidden="true">·</span>
+        <button
+          type="button"
+          class="footer__toggle"
+          @click="toggleDecorations"
+        >
+          {{ toggleLabel }}
+        </button>
+      </template>
     </p>
   </footer>
 </template>
@@ -29,10 +39,28 @@ import { WAKATIME_URL } from "./constants";
 // Props and Emits
 
 // Composition API Helpers
+const { t } = useI18n();
+const { detectedSeason, activeSeason, enabled, seasonYear, toggleDecorations } =
+  useSeason();
 
 // Reactive Variables
 
 // Computed Properties
+const builtText = computed(() => {
+  const season = activeSeason.value;
+  if (season?.hasFooterBuilt) {
+    return t(`seasons.${season.id}.footerBuilt`, { year: seasonYear.value });
+  }
+  return t("footer.built");
+});
+
+const toggleLabel = computed(() => {
+  if (!detectedSeason.value) return "";
+  const name = t(`seasons.${detectedSeason.value.id}.name`);
+  return t(enabled.value ? "seasons.toggleHide" : "seasons.toggleShow", {
+    name,
+  });
+});
 
 // Watchers
 
@@ -67,7 +95,8 @@ import { WAKATIME_URL } from "./constants";
   @media (min-width: $bp-md)
     display: inline
 
-.footer__link
+.footer__link,
+.footer__toggle
   position: relative
   display: inline-flex
   align-items: center
@@ -79,11 +108,20 @@ import { WAKATIME_URL } from "./constants";
     inset: -16px -6px
   color: $text-muted
   text-decoration: underline
-  text-decoration-color: rgba($accent, 0.35)
+  text-decoration-color: accent-alpha(0.35)
   text-underline-offset: 3px
   white-space: nowrap
   transition: color $transition-fast, text-decoration-color $transition-fast
-  &:hover
+  &:hover,
+  &:focus-visible
     color: $accent
     text-decoration-color: $accent
+
+.footer__toggle
+  padding: 0
+  background: none
+  border: none
+  font: inherit
+  letter-spacing: inherit
+  cursor: pointer
 </style>

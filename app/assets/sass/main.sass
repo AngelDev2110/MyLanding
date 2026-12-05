@@ -1,5 +1,39 @@
 @use 'animate.css'
 
+:root
+  color-scheme: dark
+  --accent: #fab048
+  --accent-rgb: 250 176 72
+
+// Seasonal phosphor accents (all >= 7.0:1 WCAG AAA on $dark-navy and $surface)
+html[data-season="halloween"]
+  --accent: #ff8438
+  --accent-rgb: 255 132 56
+
+html[data-season="dia-de-muertos"]
+  --accent: #ff9f1c
+  --accent-rgb: 255 159 28
+
+html[data-season="christmas"]
+  --accent: #7fd4a8
+  --accent-rgb: 127 212 168
+
+html[data-season="new-year"]
+  --accent: #fde073
+  --accent-rgb: 253 224 115
+
+html[data-season="programmer-day"]
+  --accent: #5ce69a
+  --accent-rgb: 92 230 154
+
+html[data-season="valentines"]
+  --accent: #fb7b8e
+  --accent-rgb: 251 123 142
+
+html[data-season="birthday"]
+  --accent: #ffd15c
+  --accent-rgb: 255 209 92
+
 *
   box-sizing: border-box
 

@@ -125,7 +125,7 @@ function toDatetime(part: string): string | null {
     top: 1.6em
     bottom: 4px
     width: 1px
-    background: rgba($accent, 0.45)
+    background: accent-alpha(0.45)
   &:last-child
     padding-bottom: 4px
     &::before
@@ -138,7 +138,7 @@ function toDatetime(part: string): string | null {
     font-weight: 700
     text-align: center
     color: $accent
-    text-shadow: 0 0 8px rgba($accent, 0.45)
+    text-shadow: 0 0 8px accent-alpha(0.45)
 
   &__body
     min-width: 0

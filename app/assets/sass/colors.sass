@@ -7,11 +7,15 @@ $gray-700: #565e6a
 $gray-600: #939ca9
 $text-muted: #adb5c0
 
-$accent: #fab048
-$accent-dim: rgba($accent, 0.12)
-$accent-glow: rgba($accent, 0.25)
+$accent: var(--accent, #fab048)
+$accent-dim: rgb(var(--accent-rgb, 250 176 72) / 0.12)
+$accent-glow: rgb(var(--accent-rgb, 250 176 72) / 0.25)
 
 $surface: #131922
 $surface-2: #1a222e
 $surface-card: rgba(255, 255, 255, 0.04)
 $border: rgba(255, 255, 255, 0.08)
+
+// Uses CSS custom property RGB channels so seasonal accents update every alpha tint
+@function accent-alpha($alpha)
+  @return rgb(var(--accent-rgb, 250 176 72) / #{$alpha})

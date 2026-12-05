@@ -240,7 +240,7 @@ $scene: "(min-width: #{$bp-lg}) and (prefers-reduced-motion: no-preference)"
 
 .stack__key
   color: $accent
-  text-shadow: 0 0 8px rgba($accent, 0.45)
+  text-shadow: 0 0 8px accent-alpha(0.45)
   white-space: nowrap
 
 .stack__value
@@ -366,7 +366,7 @@ $scene: "(min-width: #{$bp-lg}) and (prefers-reduced-motion: no-preference)"
 
   .stack__group--active .stack__key
     color: $accent
-    text-shadow: 0 0 10px rgba($accent, 0.5)
+    text-shadow: 0 0 10px accent-alpha(0.5)
 
   .stack__bracket-key
     display: inline
