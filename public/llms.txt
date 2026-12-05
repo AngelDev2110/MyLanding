@@ -1,0 +1,31 @@
+# Angel De La Torre
+
+> Personal portfolio of Angel De La Torre, a Frontend Developer based in Mexico (3 years of experience) specializing in Vue.js, Nuxt, React, Next.js, and TypeScript, with full-stack experience in PostgreSQL, Supabase, and Node.js. Open to full-time roles.
+
+Angel De La Torre builds pixel-accurate, accessible web interfaces and maintainable frontend architectures. He is currently the sole Frontend Developer at HMH Sistemas (Feb 2024 – Present) in a 10-person cross-functional team, where he led a real-time GPS tracking platform (200+ field operators, 300+ tracked trips), architected a reusable library of 25+ Vue 3 components, and reduced initial page load time by 15% on high-traffic pages. Previously a Microsoft Learn Student Ambassador (Aug 2023 – Jul 2025) and B.Eng. in Software Engineering candidate at Universidad de Colima (2022 – Jun 2026).
+
+Core stack: Vue.js, Nuxt.js, React, Next.js, TypeScript, JavaScript, Python, Tailwind CSS, Sass, Radix UI, Pinia, TanStack, VueUse, PostgreSQL, Supabase, Node.js, Docker, Vite, Vitest, Bun, ESLint, Git.
+
+Contact: angeldev2110@gmail.com
+
+## Site
+
+- [Portfolio Home](https://www.angeldlt.dev/): Bilingual (English/Spanish) single-page portfolio covering bio, projects, work experience, tech stack, and contact details.
+
+## Projects
+
+- [Angel Front Themes](https://www.angeldlt.dev/angel-front-themes): UI palette and theme generator built with Vue 3 + TypeScript featuring a custom HEX/RGB/OKLCH color engine, color harmonies, light/dark theming, WCAG 2.1 contrast validation, and CSS/Tailwind/SCSS/JSON export.
+- [Noob Draw](https://www.angeldlt.dev/noob-draw): Multiplayer Pictionary built with React 19, Supabase, and PostgreSQL where RLS-secured SQL functions run every turn, score, and hint over WebSockets.
+- [angeldlt.dev Source](https://github.com/AngelDev2110/MyLanding): Source code for this portfolio built with Nuxt 4, Vue 3, TypeScript, Sass, i18n, and GSAP.
+
+## Profiles
+
+- [GitHub](https://github.com/AngelDev2110): Open-source repositories and personal projects.
+- [LinkedIn](https://www.linkedin.com/in/angel-de-la-torre-alcantar/): Professional profile and work history.
+- [Email](mailto:angeldev2110@gmail.com): Direct contact for full-time roles or project inquiries.
+
+## Optional
+
+- [Angel Front Themes Repository](https://github.com/AngelDev2110/angel-vue-themes): Source code and Vitest suite for Angel Front Themes.
+- [Noob Draw Repository](https://github.com/AngelDev2110/noob-draw): Source code and PostgreSQL/Supabase backend for Noob Draw.
+- [WakaTime](https://wakatime.com/@AngelDev21): Public coding activity and language statistics.

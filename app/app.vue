@@ -18,6 +18,11 @@ import "~/assets/normalize/normalize.css";
 import "~/assets/sass/main.sass";
 
 // Component Options
+// Without app/pages/, Nuxt falls through to app.vue for any unknown path (soft 404)
+if (import.meta.server && useRequestURL().pathname !== "/") {
+  throw createError({ statusCode: 404, statusMessage: "Not Found" });
+}
+
 useScrollProvider();
 
 const i18nHead = useLocaleHead({ seo: false });
