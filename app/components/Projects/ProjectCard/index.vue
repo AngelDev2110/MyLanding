@@ -122,7 +122,7 @@ const primaryHref = computed(() =>
       gap: 24px
   &:hover &__window,
   &:focus-within &__window
-    border-color: rgba($accent, 0.5)
+    border-color: accent-alpha(0.5)
 
   &__info
     display: grid

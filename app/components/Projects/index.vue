@@ -78,7 +78,7 @@ const PROJECTS = computed<ProjectCardProps[]>(() =>
     color: $accent
     font-weight: 700
     margin-right: 6px
-    text-shadow: 0 0 8px rgba($accent, 0.45)
+    text-shadow: 0 0 8px accent-alpha(0.45)
 
   // One showcase per row: the screenshots get the full width to be legible
   &__grid

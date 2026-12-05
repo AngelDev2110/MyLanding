@@ -1,5 +1,7 @@
 <template>
   <a href="#main" class="skip-link">{{ $t("skipLink") }}</a>
+  <LazySeasonalOverlay v-if="ambientAllowed && activeSeason" :effect="activeSeason.ambient" />
+  <LazySeasonalGreeting v-if="showGreeting" />
   <TheNavbar />
   <main id="main" tabindex="-1">
     <Hero />
@@ -24,6 +26,15 @@ if (import.meta.server && useRequestURL().pathname !== "/") {
 }
 
 useScrollProvider();
+const { activeSeason, ambientAllowed, showGreeting } = useSeasonProvider();
+
+// Loaded only when an active season is rendered, keeping out-of-season bundles at 0 KB
+const LazySeasonalOverlay = defineAsyncComponent(
+  () => import("~/components/SeasonalOverlay/index.vue"),
+);
+const LazySeasonalGreeting = defineAsyncComponent(
+  () => import("~/components/SeasonalGreeting/index.vue"),
+);
 
 const i18nHead = useLocaleHead({ seo: false });
 useHead({

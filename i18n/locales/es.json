@@ -183,5 +183,60 @@
     "title": "Angel De La Torre — Desarrollador Frontend",
     "description": "Angel De La Torre, Desarrollador Frontend en México que construye interfaces web rápidas y limpias con Vue.js, Nuxt, React y TypeScript.",
     "socialDescription": "Desarrollador Frontend en México. Construyo webs que funcionan, cargan rápido y no hacen que quieras golpear la pantalla."
+  },
+  "seasons": {
+    "toggleHide": "Ocultar tema de {name}",
+    "toggleShow": "Mostrar tema de {name}",
+    "dismissGreeting": "Cerrar saludo",
+    "hideDecorations": "Apagar tema de temporada",
+    "valentines": {
+      "name": "San Valentín",
+      "terminalCmd": "npm run iniciar-dia -- --cafe=con-amor",
+      "footerBuilt": "Construido con Nuxt, Vue y una relación seria con console.log",
+      "greetingTitle": "¡Feliz San Valentín!",
+      "greetingMessage": "Las rosas son #fb7b8e, console.log es eterno."
+    },
+    "programmer-day": {
+      "name": "Día del Programador",
+      "terminalCmd": "npm run iniciar-dia -- --dia=0x100 --cafe=true",
+      "footerBuilt": "Construido con Nuxt, Vue y 256 tazas de café",
+      "greetingTitle": "¡Feliz Día del Programador!",
+      "greetingMessage": "Día 256 (0x100): código limpio y cero deploys en viernes."
+    },
+    "birthday": {
+      "name": "cumpleaños",
+      "terminalCmd": "npm run iniciar-dia -- --pastel=true --uptime=+1yr",
+      "footerBuilt": "Construido con Nuxt, Vue y pastel de cumpleaños",
+      "greetingTitle": "¡Hoy es mi cumpleaños!",
+      "greetingMessage": "Un año más afinando píxeles y tomando demasiado café."
+    },
+    "halloween": {
+      "name": "Halloween",
+      "terminalCmd": "npm run iniciar-dia -- --cafe=embrujado",
+      "footerBuilt": "Construido con Nuxt, Vue y código espantosamente limpio",
+      "greetingTitle": "¡Feliz Halloween!",
+      "greetingMessage": "Sin bugs aquí, solo fantasmas en la máquina."
+    },
+    "dia-de-muertos": {
+      "name": "Día de Muertos",
+      "terminalCmd": "npm run iniciar-dia -- --pan-de-muerto=true",
+      "footerBuilt": "Construido con Nuxt, Vue, café y pan de muerto",
+      "greetingTitle": "Día de Muertos",
+      "greetingMessage": "Cempasúchil, recuerdos y pan de muerto."
+    },
+    "christmas": {
+      "name": "Navidad",
+      "terminalCmd": "npm run iniciar-dia -- --ponche=true",
+      "footerBuilt": "Construido con Nuxt, Vue y demasiado ponche",
+      "greetingTitle": "¡Feliz Navidad!",
+      "greetingMessage": "Que tus builds sigan en verde y tu ponche caliente."
+    },
+    "new-year": {
+      "name": "Año Nuevo",
+      "terminalCmd": "git tag v{year}.0.0 && npm run iniciar-dia -- --cafe=true",
+      "footerBuilt": "Construido con Nuxt, Vue y café recién hecho de {year}",
+      "greetingTitle": "¡Feliz {year}!",
+      "greetingMessage": "Año nuevo, commits limpios, mismo console.log."
+    }
   }
 }

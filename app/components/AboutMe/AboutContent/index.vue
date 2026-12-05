@@ -106,7 +106,7 @@ function splitLastWord(text: string) {
     font-family: $font-mono
     font-weight: 400
     color: $accent
-    text-shadow: 0 0 8px rgba($accent, 0.45)
+    text-shadow: 0 0 8px accent-alpha(0.45)
     user-select: none
 
   &__heading
@@ -148,7 +148,7 @@ function splitLastWord(text: string) {
   &__proof
     color: $accent
     text-decoration: underline
-    text-decoration-color: rgba($accent, 0.35)
+    text-decoration-color: accent-alpha(0.35)
     text-underline-offset: 3px
     transition: text-decoration-color $transition-fast
     .app-icon

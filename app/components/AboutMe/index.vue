@@ -107,7 +107,7 @@ $scene: "(min-width: #{$bp-lg}) and (prefers-reduced-motion: no-preference)"
     object-fit: cover
     object-position: top center
     border-radius: 14px
-    border: 1px solid rgba($accent, 0.22)
+    border: 1px solid accent-alpha(0.22)
     // Same edge and depth as the terminal windows, so the photo reads as part of the set
     box-shadow: 0 24px 60px rgba($black, 0.5)
 </style>
